@@ -400,11 +400,6 @@
     "fields": {}
   },
   {
-    "type": "comment",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "content",
     "named": true,
     "fields": {}
@@ -749,6 +744,10 @@
         },
         {
           "type": "hash_value",
+          "named": true
+        },
+        {
+          "type": "inline_comment",
           "named": true
         }
       ]
@@ -1180,6 +1179,10 @@
           "named": true
         },
         {
+          "type": "inline_comment",
+          "named": true
+        },
+        {
           "type": "interpolated_string",
           "named": true
         },
@@ -1273,7 +1276,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
@@ -1294,6 +1297,10 @@
         },
         {
           "type": "import_statement",
+          "named": true
+        },
+        {
+          "type": "inline_comment",
           "named": true
         },
         {
@@ -1728,10 +1735,6 @@
     "named": false
   },
   {
-    "type": "#}",
-    "named": false
-  },
-  {
     "type": "%",
     "named": false
   },
@@ -1880,6 +1883,10 @@
     "named": false
   },
   {
+    "type": "comment",
+    "named": true
+  },
+  {
     "type": "conditional",
     "named": true
   },
@@ -1894,6 +1901,10 @@
   {
     "type": "in",
     "named": false
+  },
+  {
+    "type": "inline_comment",
+    "named": true
   },
   {
     "type": "is",
@@ -1949,10 +1960,6 @@
   },
   {
     "type": "{",
-    "named": false
-  },
-  {
-    "type": "{#",
     "named": false
   },
   {

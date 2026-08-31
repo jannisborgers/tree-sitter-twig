@@ -31,3 +31,92 @@ ut labore et dolore magna aliqua.
   (content)
   (comment)
   (content))
+
+================================================================================
+Doc comments
+================================================================================
+
+{## Lorem ipsum ##} dolor sit amet
+
+--------------------------------------------------------------------------------
+
+(template
+  (comment)
+  (content))
+
+================================================================================
+Doc comment followed by a directive
+================================================================================
+
+{##
+  Lorem ipsum
+##}
+{% set dolor = 1 %}
+
+--------------------------------------------------------------------------------
+
+(template
+  (comment)
+  (statement_directive
+    (assignment_statement
+      (keyword)
+      (variable)
+      (number))))
+
+================================================================================
+Inline comment in a statement directive
+================================================================================
+
+{% set lorem = 1 # ipsum
+%}
+
+--------------------------------------------------------------------------------
+
+(template
+  (statement_directive
+    (assignment_statement
+      (keyword)
+      (variable)
+      (number))
+    (inline_comment)))
+
+================================================================================
+Inline comment in an output directive
+================================================================================
+
+{{ lorem # ipsum
+}}
+
+--------------------------------------------------------------------------------
+
+(template
+  (output_directive
+    (variable)
+    (inline_comment)))
+
+================================================================================
+Inline comments between hash entries
+================================================================================
+
+{% types {
+    lorem: 'string',  ## Lorem.
+    ipsum: 'array',   ## Ipsum.
+} %}
+
+--------------------------------------------------------------------------------
+
+(template
+  (statement_directive
+    (tag_statement
+      (tag)
+      (hash
+        (hash_key
+          (name))
+        (hash_value
+          (string))
+        (inline_comment)
+        (hash_key
+          (name))
+        (hash_value
+          (string))
+        (inline_comment)))))

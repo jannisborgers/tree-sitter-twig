@@ -15,16 +15,22 @@ module.exports = grammar({
     content: () => prec.right(repeat1(/[^\s\n\r{}]+/)),
 
     comment: () =>
-      seq(
+      token(seq(
         '{#',
-        /([^#]|#[^}])*/,
-        '#}'
-      ),
+        /[^#]*#+([^}#][^#]*#+)*/,
+        '}'
+      )),
+
+    // Twig lexes '#' to end-of-line as a comment inside any {% %} or {{ }} —
+    // see Twig\Lexer::REGEX_INLINE_COMMENT (/#[^\n]*/A). Deliberately NOT in
+    // `extras`: that would also swallow a '#' in template content.
+    inline_comment: () => token(seq('#', /[^\n]*/)),
 
     statement_directive: ($) =>
       prec(2, seq(
         choice('{%', '{%-', '{%~'), // Opening delimiter
         optional($._statement),     // Optional Twig statement
+        repeat($.inline_comment),
         choice('%}', '-%}', '~%}')  // Closing delimiter
       )),
 
@@ -136,6 +142,7 @@ module.exports = grammar({
       prec(2, seq(
         choice('{{', '{{-', '{{~'),
         optional($._expression),
+        repeat($.inline_comment),
         choice('}}', '-}}', '~}}')
       )),
 
@@ -211,8 +218,12 @@ module.exports = grammar({
     hash: ($) =>
       seq(
         '{',
-        optional(seq($._hash_entry, repeat(seq(',', $._hash_entry)))),
-        optional(','),
+        repeat($.inline_comment),
+        optional(seq(
+          $._hash_entry,
+          repeat(seq(',', repeat($.inline_comment), $._hash_entry)),
+          optional(seq(',', repeat($.inline_comment)))
+        )),
         '}'
       ),
     _hash_entry: ($) =>
